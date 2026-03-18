@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HealthStreet — Preventive Healthcare for Urban India</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green: #1DB954;
+    --green-dark: #158a3e;
+    --dark: #07090A;
+    --dark-2: #0D1117;
+    --dark-3: #111820;
+    --card: #0F1519;
+    --border: rgba(29,185,84,0.12);
+    --border-white: rgba(255,255,255,0.07);
+    --text: #D4E0D8;
+    --muted: #6B8A73;
+    --white: #ffffff;
+  }
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--dark); color: var(--text); font-family: 'DM Sans', sans-serif; font-weight: 400; overflow-x: hidden; line-height: 1.6; }
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--dark); }
+  ::-webkit-scrollbar-thumb { background: var(--green-dark); border-radius: 2px; }
+
+  /* NAV */
+  nav { position: fixed; top: 0; left: 0; right: 0; z-index: 1000; display: flex; align-items: center; justify-content: space-between; padding: 18px 64px; background: rgba(7,9,10,0.92); backdrop-filter: blur(20px); border-bottom: 1px solid var(--border); }
+  .nav-logo { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.25rem; color: var(--white); letter-spacing: -0.03em; text-decoration: none; }
+  .nav-logo span { color: var(--green); }
+  .nav-links { display: flex; align-items: center; gap: 32px; list-style: none; }
+  .nav-links a { color: var(--muted); text-decoration: none; font-size: 0.875rem; font-weight: 500; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--white); }
+  .nav-cta { background: var(--green) !important; color: var(--dark) !important; padding: 9px 22px; border-radius: 6px; font-weight: 600 !important; }
+  .nav-cta:hover { opacity: 0.85; color: var(--dark) !important; }
+
+  /* HERO */
+  .hero { min-height: 100vh; display: grid; place-items: center; text-align: center; padding: 160px 64px 100px; position: relative; overflow: hidden; }
+  .hero-bg { position: absolute; inset: 0; background: radial-gradient(ellipse 80% 50% at 50% -10%, rgba(29,185,84,0.1) 0%, transparent 60%), radial-gradient(ellipse 50% 40% at 20% 80%, rgba(29,185,84,0.04) 0%, transparent 50%); pointer-events: none; }
+  .hero-grid { position: absolute; inset: 0; background-image: linear-gradient(rgba(29,185,84,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(29,185,84,0.03) 1px, transparent 1px); background-size: 60px 60px; pointer-events: none; mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 0%, transparent 100%); }
+  .hero-inner { position: relative; max-width: 860px; }
+  .hero-badge { display: inline-flex; align-items: center; gap: 10px; background: rgba(29,185,84,0.08); border: 1px solid rgba(29,185,84,0.2); color: var(--green); font-size: 0.78rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; padding: 8px 18px; border-radius: 100px; margin-bottom: 36px; animation: fadeUp 1s ease both; }
+  .badge-dot { width: 5px; height: 5px; background: var(--green); border-radius: 50%; }
+  .hero h1 { font-family: 'Syne', sans-serif; font-weight: 800; font-size: clamp(2.8rem, 6.5vw, 5.2rem); line-height: 1.04; letter-spacing: -0.04em; color: var(--white); margin-bottom: 28px; animation: fadeUp 1s 0.1s ease both; }
+  .hero h1 em { font-style: normal; color: var(--green); }
+  .hero-sub { font-size: 1.1rem; color: var(--muted); max-width: 560px; margin: 0 auto 48px; line-height: 1.75; font-weight: 300; animation: fadeUp 1s 0.2s ease both; }
+  .hero-actions { display: flex; justify-content: center; gap: 14px; animation: fadeUp 1s 0.3s ease both; }
+  .btn { display: inline-block; font-family: 'DM Sans', sans-serif; font-weight: 600; font-size: 0.9rem; text-decoration: none; border-radius: 8px; transition: all 0.25s; }
+  .btn-primary { background: var(--green); color: var(--dark); padding: 13px 30px; }
+  .btn-primary:hover { background: var(--green-dark); transform: translateY(-2px); box-shadow: 0 12px 40px rgba(29,185,84,0.25); }
+  .btn-ghost { background: transparent; color: var(--text); padding: 13px 30px; border: 1px solid var(--border-white); }
+  .btn-ghost:hover { border-color: rgba(29,185,84,0.4); color: var(--green); }
+
+  /* STATS */
+  .stats-bar { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); background: var(--dark-2); }
+  .stat { padding: 32px 20px; text-align: center; border-right: 1px solid var(--border); }
+  .stat:last-child { border-right: none; }
+  .stat-n { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 2.2rem; color: var(--green); letter-spacing: -0.04em; line-height: 1; margin-bottom: 6px; }
+  .stat-l { font-size: 0.8rem; color: var(--muted); line-height: 1.45; }
+
+  /* LAYOUT */
+  .section { padding: 112px 64px; max-width: 1180px; margin: 0 auto; }
+  .section-label { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--green); margin-bottom: 14px; }
+  h2.title { font-family: 'Syne', sans-serif; font-weight: 800; font-size: clamp(2rem, 3.8vw, 2.9rem); letter-spacing: -0.03em; color: var(--white); line-height: 1.1; margin-bottom: 20px; }
+  h2.title em { font-style: normal; color: var(--green); }
+  .body-text { font-size: 1rem; color: var(--muted); line-height: 1.8; font-weight: 300; max-width: 600px; }
+  .divider { border: none; border-top: 1px solid var(--border); }
+
+  /* FADE */
+  .fu { opacity: 0; transform: translateY(28px); transition: opacity 0.75s ease, transform 0.75s ease; }
+  .fu.vis { opacity: 1; transform: none; }
+  .fu.d1 { transition-delay: 0.1s; } .fu.d2 { transition-delay: 0.2s; } .fu.d3 { transition-delay: 0.3s; }
+
+  /* PROBLEM */
+  .problem-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; margin-top: 64px; }
+  .problem-cards { display: flex; flex-direction: column; gap: 14px; }
+  .pcard { display: grid; grid-template-columns: 52px 1fr; gap: 20px; align-items: start; background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 22px 24px; transition: border-color 0.3s; }
+  .pcard:hover { border-color: rgba(29,185,84,0.35); }
+  .pcard-num { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 0.72rem; color: var(--green); letter-spacing: 0.05em; padding-top: 3px; }
+  .pcard h4 { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 0.9rem; color: var(--white); margin-bottom: 6px; }
+  .pcard p { font-size: 0.83rem; color: var(--muted); line-height: 1.65; }
+  .raju-box { background: var(--dark-3); border: 1px solid var(--border); border-radius: 16px; padding: 40px; position: relative; overflow: hidden; }
+  .raju-box::before { content: '\201C'; position: absolute; top: -40px; left: 16px; font-size: 14rem; color: rgba(29,185,84,0.04); font-family: 'Syne', sans-serif; font-weight: 800; line-height: 1; pointer-events: none; }
+  .raju-box blockquote { font-size: 0.98rem; line-height: 1.85; color: var(--text); font-weight: 300; font-style: italic; margin-bottom: 28px; position: relative; }
+  .raju-name { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 0.88rem; color: var(--white); display: block; margin-bottom: 4px; }
+  .raju-role { font-size: 0.8rem; color: var(--muted); }
+
+  /* SPIKE STRIP */
+  .spike-strip { background: var(--dark-2); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 72px 64px; text-align: center; }
+  .spike-inner { max-width: 780px; margin: 0 auto; }
+  .spike-label { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--green); margin-bottom: 20px; }
+  .spike-line { font-family: 'Syne', sans-serif; font-weight: 800; font-size: clamp(1.6rem, 3.5vw, 2.4rem); letter-spacing: -0.03em; color: var(--white); line-height: 1.15; margin-bottom: 20px; }
+  .spike-line em { font-style: normal; color: var(--green); }
+  .spike-sub { font-size: 1rem; color: var(--muted); line-height: 1.75; font-weight: 300; max-width: 580px; margin: 0 auto; }
+
+  /* PRODUCT IMAGE */
+  .image-section { background: var(--dark-2); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 80px 64px; text-align: center; }
+  .image-inner { max-width: 1180px; margin: 0 auto; }
+  .image-frame { position: relative; border-radius: 20px; overflow: hidden; border: 1px solid var(--border); background: var(--card); max-width: 860px; margin: 48px auto 0; }
+  .image-frame img { width: 100%; display: block; object-fit: cover; max-height: 560px; }
+  .image-placeholder { width: 100%; height: 380px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; background: linear-gradient(135deg, var(--dark-3) 0%, var(--card) 100%); }
+  .ph-icon { width: 60px; height: 60px; border: 1px solid var(--border); border-radius: 14px; display: flex; align-items: center; justify-content: center; }
+  .ph-icon svg { width: 26px; height: 26px; stroke: var(--green); fill: none; stroke-width: 1.5; }
+  .ph-text { font-size: 0.86rem; color: var(--muted); text-align: center; line-height: 1.65; }
+  .ph-text strong { color: var(--white); display: block; margin-bottom: 6px; font-size: 0.92rem; }
+  .ph-text code { color: var(--green); font-size: 0.78rem; }
+  .image-cap { padding: 18px 24px; border-top: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; }
+  .image-cap-text { font-size: 0.82rem; color: var(--muted); font-style: italic; }
+  .image-cap-tag { font-size: 0.7rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--green); background: rgba(29,185,84,0.08); border: 1px solid var(--border); padding: 5px 12px; border-radius: 100px; }
+
+  /* SOLUTION */
+  .solution-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 64px; }
+  .scard { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 36px 30px; position: relative; overflow: hidden; transition: border-color 0.3s, transform 0.3s; }
+  .scard::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 2px; background: var(--green); transform: scaleX(0); transform-origin: left; transition: transform 0.35s ease; }
+  .scard:hover { border-color: rgba(29,185,84,0.35); transform: translateY(-5px); }
+  .scard:hover::after { transform: scaleX(1); }
+  .scard-n { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 2.8rem; color: rgba(29,185,84,0.15); line-height: 1; margin-bottom: 20px; letter-spacing: -0.04em; }
+  .scard h3 { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1rem; color: var(--white); margin-bottom: 12px; }
+  .scard p { font-size: 0.86rem; color: var(--muted); line-height: 1.72; }
+  .design-principle { background: rgba(29,185,84,0.05); border: 1px solid rgba(29,185,84,0.18); border-radius: 12px; padding: 24px 28px; margin-top: 40px; }
+  .design-principle p { font-size: 0.95rem; color: var(--text); line-height: 1.75; font-style: italic; }
+  .design-principle strong { color: var(--green); font-style: normal; }
+
+  /* MARKET */
+  .market-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start; margin-top: 64px; }
+  .market-funnel { display: flex; flex-direction: column; gap: 12px; }
+  .funnel-item { border-radius: 10px; padding: 22px 24px; border: 1px solid var(--border); }
+  .funnel-item.tam { background: rgba(29,185,84,0.08); border-color: rgba(29,185,84,0.25); }
+  .funnel-item.sam { background: rgba(29,185,84,0.05); border-color: rgba(29,185,84,0.18); }
+  .funnel-item.som { background: rgba(29,185,84,0.03); border-color: rgba(29,185,84,0.12); }
+  .funnel-label { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--green); margin-bottom: 6px; }
+  .funnel-value { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.8rem; color: var(--white); letter-spacing: -0.03em; line-height: 1; margin-bottom: 6px; }
+  .funnel-desc { font-size: 0.83rem; color: var(--muted); line-height: 1.55; }
+  .market-why { display: flex; flex-direction: column; gap: 0; }
+  .why-item { padding: 22px 0; border-bottom: 1px solid var(--border); }
+  .why-item:last-child { border-bottom: none; }
+  .why-item h4 { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 0.9rem; color: var(--white); margin-bottom: 8px; }
+  .why-item p { font-size: 0.85rem; color: var(--muted); line-height: 1.65; }
+
+  /* JOURNEY */
+  .journey-list { margin-top: 64px; border: 1px solid var(--border); border-radius: 16px; overflow: hidden; }
+  .jstep { display: grid; grid-template-columns: 100px 1fr; border-bottom: 1px solid var(--border); transition: background 0.2s; }
+  .jstep:last-child { border-bottom: none; }
+  .jstep:hover { background: rgba(29,185,84,0.02); }
+  .jtime { padding: 28px 24px; border-right: 1px solid var(--border); display: flex; align-items: center; justify-content: center; background: var(--card); }
+  .jtime span { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 0.78rem; color: var(--green); text-align: center; }
+  .jcontent { padding: 28px 32px; }
+  .jcontent h4 { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 0.95rem; color: var(--white); margin-bottom: 8px; }
+  .jcontent p { font-size: 0.86rem; color: var(--muted); line-height: 1.7; }
+
+  /* MODEL */
+  .model-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 64px; }
+  .mcard { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 28px 30px; transition: border-color 0.3s; }
+  .mcard:hover { border-color: rgba(29,185,84,0.35); }
+  .mcard-top { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 14px; gap: 12px; }
+  .mcard h3 { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 0.92rem; color: var(--white); line-height: 1.3; }
+  .mcard-amount { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.1rem; color: var(--green); white-space: nowrap; }
+  .mcard p { font-size: 0.83rem; color: var(--muted); line-height: 1.7; }
+  .mcard.span2 { grid-column: span 2; background: rgba(29,185,84,0.04); border-color: rgba(29,185,84,0.18); }
+
+  /* SOCIAL SECTION */
+  .social-section { background: var(--dark-2); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 80px 64px; }
+  .social-inner { max-width: 1180px; margin: 0 auto; text-align: center; }
+  .social-post { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 40px; max-width: 680px; margin: 48px auto 0; position: relative; text-align: left; }
+  .social-post::before { content: 'LinkedIn Launch Post'; position: absolute; top: -12px; left: 24px; background: var(--dark-2); padding: 0 10px; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--green); }
+  .post-header { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; padding-bottom: 16px; border-bottom: 1px solid var(--border); }
+  .post-avatar { width: 40px; height: 40px; background: rgba(29,185,84,0.12); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: 'Syne', sans-serif; font-weight: 800; font-size: 0.82rem; color: var(--green); flex-shrink: 0; }
+  .post-name { font-weight: 600; font-size: 0.88rem; color: var(--white); display: block; }
+  .post-title-text { font-size: 0.78rem; color: var(--muted); }
+  .post-body { font-size: 0.9rem; line-height: 1.8; color: var(--text); white-space: pre-line; }
+  .post-body strong { color: var(--white); font-weight: 600; }
+  .post-tags { margin-top: 16px; font-size: 0.82rem; color: var(--green); opacity: 0.7; }
+
+  /* TRACTION */
+  .traction-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 64px; }
+  .tcard { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 32px 28px; transition: border-color 0.3s; }
+  .tcard:hover { border-color: rgba(29,185,84,0.35); }
+  .tcard-phase { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--green); margin-bottom: 14px; }
+  .tcard h3 { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1rem; color: var(--white); margin-bottom: 12px; }
+  .tcard p { font-size: 0.84rem; color: var(--muted); line-height: 1.7; }
+  .tcard-metric { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--border); font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.6rem; color: var(--green); letter-spacing: -0.03em; }
+  .tcard-metric-label { font-size: 0.78rem; color: var(--muted); margin-top: 4px; }
+
+  /* DEFENSIBILITY */
+  .def-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 64px; }
+  .dcard { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 36px 28px; transition: all 0.3s; }
+  .dcard:hover { border-color: rgba(29,185,84,0.35); transform: translateY(-4px); }
+  .dcard-roman { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.2rem; color: rgba(29,185,84,0.35); margin-bottom: 20px; letter-spacing: 0.05em; }
+  .dcard h3 { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 0.98rem; color: var(--white); margin-bottom: 12px; }
+  .dcard p { font-size: 0.84rem; color: var(--muted); line-height: 1.72; }
+
+  /* TEAM */
+  .team-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 64px; }
+  .team-card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 32px 28px; transition: border-color 0.3s; }
+  .team-card:hover { border-color: rgba(29,185,84,0.35); }
+  .team-avatar { width: 52px; height: 52px; background: rgba(29,185,84,0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.1rem; color: var(--green); margin-bottom: 18px; }
+  .team-name { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 0.98rem; color: var(--white); margin-bottom: 4px; }
+  .team-role { font-size: 0.8rem; color: var(--green); font-weight: 500; margin-bottom: 14px; }
+  .team-bio { font-size: 0.83rem; color: var(--muted); line-height: 1.65; }
+
+  /* ASK */
+  .ask-section { background: var(--dark-2); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 112px 64px; }
+  .ask-inner { max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; }
+  .ask-left h2 { font-family: 'Syne', sans-serif; font-weight: 800; font-size: clamp(2rem, 4vw, 3rem); letter-spacing: -0.04em; color: var(--white); line-height: 1.08; margin-bottom: 20px; }
+  .ask-left h2 em { font-style: normal; color: var(--green); }
+  .ask-left p { font-size: 0.98rem; color: var(--muted); line-height: 1.8; margin-bottom: 36px; font-weight: 300; }
+  .ask-breakdown { display: flex; flex-direction: column; gap: 12px; }
+  .ask-row { display: flex; justify-content: space-between; align-items: center; background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 18px 22px; }
+  .ask-row-label { font-size: 0.86rem; color: var(--muted); }
+  .ask-row-val { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 0.95rem; color: var(--white); }
+  .ask-total { display: flex; justify-content: space-between; align-items: center; background: rgba(29,185,84,0.08); border: 1px solid rgba(29,185,84,0.25); border-radius: 10px; padding: 22px; margin-top: 4px; }
+  .ask-total-label { font-family: 'Syne', sans-serif; font-weight: 700; color: var(--white); font-size: 0.95rem; }
+  .ask-total-val { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.8rem; color: var(--green); letter-spacing: -0.03em; }
+
+  /* FOOTER CTA */
+  .footer-cta { padding: 120px 64px; text-align: center; position: relative; overflow: hidden; }
+  .footer-cta::before { content: ''; position: absolute; bottom: -100px; left: 50%; transform: translateX(-50%); width: 700px; height: 700px; background: radial-gradient(circle, rgba(29,185,84,0.07) 0%, transparent 70%); pointer-events: none; }
+  .footer-cta h2 { font-family: 'Syne', sans-serif; font-weight: 800; font-size: clamp(2rem, 5vw, 4rem); letter-spacing: -0.04em; color: var(--white); line-height: 1.08; margin-bottom: 20px; max-width: 800px; margin-left: auto; margin-right: auto; }
+  .footer-cta h2 em { font-style: normal; color: var(--green); }
+  .footer-cta p { font-size: 1rem; color: var(--muted); max-width: 480px; margin: 0 auto 48px; line-height: 1.75; font-weight: 300; }
+  footer { border-top: 1px solid var(--border); padding: 28px 64px; display: flex; justify-content: space-between; align-items: center; }
+  .footer-logo { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1rem; color: var(--white); }
+  .footer-logo span { color: var(--green); }
+  footer p { font-size: 0.8rem; color: var(--muted); }
+
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+
+  @media (max-width: 768px) {
+    nav { padding: 16px 24px; }
+    .nav-links { display: none; }
+    .hero { padding: 120px 24px 60px; }
+    .stats-bar { grid-template-columns: repeat(2, 1fr); }
+    .section { padding: 72px 24px; }
+    .problem-layout, .market-grid, .ask-inner { grid-template-columns: 1fr; gap: 40px; }
+    .solution-cards, .traction-grid, .def-grid, .team-grid { grid-template-columns: 1fr; }
+    .model-grid { grid-template-columns: 1fr; }
+    .mcard.span2 { grid-column: span 1; }
+    .ask-section, .footer-cta { padding: 72px 24px; }
+    .image-section, .social-section { padding: 60px 24px; }
+    footer { padding: 20px 24px; flex-direction: column; gap: 12px; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="#"><span>Health</span>Street</a>
+  <ul class="nav-links">
+    <li><a href="#problem">Problem</a></li>
+    <li><a href="#solution">Solution</a></li>
+    <li><a href="#market">Market</a></li>
+    <li><a href="#model">Model</a></li>
+    <li><a href="#traction">Traction</a></li>
+    <li><a href="#team">Team</a></li>
+    <li><a href="#ask" class="nav-cta">The Ask</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-inner">
+    <div class="hero-badge"><div class="badge-dot"></div>Seed Round &nbsp;·&nbsp; ₹42 Crore</div>
+    <h1>Free health checks for<br><em>250 million workers</em> —<br>paid by their employers</h1>
+    <p class="hero-sub">HealthStreet puts AI-assisted screening kiosks where informal workers already are — bus depots, chai stalls, weekly haats — delivers results by WhatsApp voice message in their language, and charges employers, not users. Always.</p>
+    <div class="hero-actions">
+      <a href="#ask" class="btn btn-primary">View The Ask</a>
+      <a href="#solution" class="btn btn-ghost">How It Works</a>
+    </div>
+  </div>
+</section>
+
+<div class="stats-bar">
+  <div class="stat"><div class="stat-n">₹13</div><div class="stat-l">India's annual per capita<br>NCD prevention spend</div></div>
+  <div class="stat"><div class="stat-n">70%+</div><div class="stat-l">Urban Indians who avoid preventive care — cost, time, and access barriers cited (NHM, 2023)</div></div>
+  <div class="stat"><div class="stat-n">4 min</div><div class="stat-l">Time for a complete<br>HealthStreet screening</div></div>
+  <div class="stat"><div class="stat-n">₹0</div><div class="stat-l">Cost to the end user.<br>Always.</div></div>
+</div>
+
+<hr class="divider">
+
+<!-- PROBLEM -->
+<div id="problem">
+  <div class="section">
+    <div class="fu">
+      <div class="section-label">The Problem</div>
+      <h2 class="title">Healthcare Was Not<br>Built for Raju</h2>
+      <p class="body-text">650 million Indians will live in cities by 2030. The bottom 40% are accumulating undetected hypertension, pre-diabetes, and anaemia while working within 2 kilometres of a healthcare facility they will never enter. The reason is not ignorance and not cost. It is architecture.</p>
+    </div>
+    <div class="problem-layout">
+      <div class="problem-cards fu d1">
+        <div class="pcard"><div class="pcard-num">01</div><div><h4>Time Is Income</h4><p>A clinic visit means losing half a day of earnings. For a daily wage worker earning ₹600 a day, that is not a trade-off — it is an impossibility.</p></div></div>
+        <div class="pcard"><div class="pcard-num">02</div><div><h4>Built for the Wrong User</h4><p>Every existing preventive health product assumes a smartphone, English literacy, and flexible daytime hours. Most informal workers have none of these.</p></div></div>
+        <div class="pcard"><div class="pcard-num">03</div><div><h4>Physically Near, Functionally Invisible</h4><p>Workers live within 1km of clinics they never enter — not because of cost, but because of intimidation, language barriers, and paperwork they cannot navigate.</p></div></div>
+        <div class="pcard"><div class="pcard-num">04</div><div><h4>The Arithmetic of Failure</h4><p>India spends ₹13 per capita on NCD prevention. One hypertensive stroke hospitalisation costs ₹40,000–80,000. Even a 5% reduction in avoidable hospitalisations creates a compelling case for every funder in this ecosystem.</p></div></div>
+      </div>
+      <div class="raju-box fu d2">
+        <blockquote>Raju is 41. He drives an auto in Hyderabad and has had a persistent headache for six weeks. He hasn't seen a doctor in three years — not because he can't afford treatment, but because he can't afford the queue. He passes the same bus depot tea stall every single day. He is not the exception. He is the market.</blockquote>
+        <span class="raju-name">Raju — Auto Rickshaw Driver, Hyderabad</span>
+        <span class="raju-role">HealthStreet's primary user persona</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- SPIKE MOMENT -->
+<div class="spike-strip">
+  <div class="spike-inner fu">
+    <div class="spike-label">The Insight</div>
+    <div class="spike-line">The problem is not access to healthcare.<br>It is the <em>cost of accessing it.</em></div>
+    <div class="spike-sub">Every preventive health programme in India was designed for people who can absorb that cost. HealthStreet is the first one designed around people who cannot.</div>
+  </div>
+</div>
+
+<hr class="divider">
+<div class="image-section">
+  <div class="image-inner fu">
+    <div class="section-label">The Product in the Field</div>
+    <h2 class="title" style="max-width:600px; margin: 0 auto 0;">What It Looks Like<br>at 8am at a Bus Depot</h2>
+    <div class="image-frame">
+      <img src="with_cross_critic.png" alt="HealthStreet kiosk at a bus depot tea stall, Hyderabad — Swasthya Mitra guiding Raju through his first BP screening" style="width:100%; display:block; object-fit:cover; max-height:580px;">
+      <div class="image-cap">
+        <span class="image-cap-text">HealthStreet kiosk at a Hyderabad bus depot — the Swasthya Mitra guides Raju through his first BP screening. BP reading: 146/93. He had attributed the headaches to summer heat for six weeks.</span>
+        <span class="image-cap-tag">HealthStreet · Field Deployment</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- SOLUTION -->
+<div id="solution">
+  <div class="section">
+    <div class="fu">
+      <div class="section-label">The Solution</div>
+      <h2 class="title">Other Models Build Access.<br><em>HealthStreet Builds Continuity.</em></h2>
+      <p class="body-text">A network of AI-assisted health screening kiosks placed where informal workers already are — paired with a community health navigator and a referral system that removes the gap between a positive screen and actual treatment.</p>
+    </div>
+    <div class="solution-cards">
+      <div class="scard fu d1"><div class="scard-n">01</div><h3>The Kiosk</h3><p>Green and white, ATM-sized unit at bus depots, weekly haats, and urban village entry points. Checks BP, weight, and BMI in under 4 minutes. Voice-guided in Telugu, Kannada, Hindi, Tamil. No touchscreen. No English. No paperwork.</p></div>
+      <div class="scard fu d2"><div class="scard-n">02</div><h3>The Swasthya Mitra</h3><p>A trained community health navigator stationed at every kiosk. She guides first-time users, builds trust over repeat visits, and follows up personally on flagged readings. She is not a greeter. She is the product. Trust is the distribution mechanism.</p></div>
+      <div class="scard fu d3"><div class="scard-n">03</div><h3>The Referral System</h3><p>Screen-positive users receive a WhatsApp voice message in their language with a specific clinic slot. The Swasthya Mitra accompanies high-risk first-timers. Target: 55% referral completion within 7 days — comparable community health worker programmes in Pune and Chennai have achieved 48–62% with active follow-up.</p></div>
+    </div>
+    <div class="design-principle fu"><p><strong>One design rule governs every decision:</strong> the user must never be asked to spend money, take time they don't have, or figure something out alone. If a feature violates any of these three, it doesn't ship.</p></div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- MARKET SIZE -->
+<div id="market">
+  <div class="section">
+    <div class="fu">
+      <div class="section-label">Market Opportunity</div>
+      <h2 class="title">Why This Segment.<br><em>Why Now.</em></h2>
+      <p class="body-text">No product has simultaneously cracked zero cost to user, no-smartphone access, and genuine commercial sustainability for India's informal workforce. That specific combination is the gap HealthStreet was built to fill — and the window to own it is narrowing.</p>
+    </div>
+    <div class="market-grid">
+      <div class="market-funnel fu d1">
+        <div class="funnel-item tam"><div class="funnel-label">TAM — Total Addressable Market</div><div class="funnel-value">₹2.4L Cr</div><div class="funnel-desc">650M urban Indians by 2030 × preventive healthcare spend potential. India's NCD burden is the single largest growth driver in the sector.</div></div>
+        <div class="funnel-item sam"><div class="funnel-label">SAM — Serviceable Addressable Market</div><div class="funnel-value">₹48,000 Cr</div><div class="funnel-desc">250M informal urban workers across 50 major Indian cities — the bottom 40% with zero existing preventive care access or data coverage.</div></div>
+        <div class="funnel-item som"><div class="funnel-label">SOM — Serviceable Obtainable Market</div><div class="funnel-value">₹840 Cr</div><div class="funnel-desc">6 cities, 600 kiosks, 35,000 employer-covered workers in Year 1. Conservative 3-year revenue projection on current pipeline assumptions.</div></div>
+      </div>
+      <div class="market-why fu d2">
+        <div class="why-item"><h4>Why This Wedge Unlocks Everything</h4><p>The informal worker is the hardest user to reach and the most valuable to prove. If HealthStreet works for an auto driver with a feature phone and no English, it works for everyone below them. Insurers, pharma, and government programmes have all tried to reach this demographic and failed. HealthStreet's employer-anchored, Swasthya Mitra-delivered model is the first distribution architecture that works without requiring the user to change their behaviour at all.</p></div>
+        <div class="why-item"><h4>Why Now — The Infrastructure Finally Exists</h4><p>ABHA (Ayushman Bharat Health Account) provides the digital health record backbone for free. NHM's NPCDCS programme reimburses accredited screening points at ₹25–40 per screening. BOCW Act creates mandatory employer spend with no viable product to spend it on. Three infrastructure pieces that have been building for a decade converged in 2023. The window to build the front-end layer on top of them is open now and will not stay open.</p></div>
+        <div class="why-item"><h4>Why Others Have Failed Here</h4><p>Apollo, Practo, and 1mg all assumed the user would come to them. Government PHCs assumed paperwork and waiting rooms were acceptable. Telemedicine platforms assumed smartphones. HealthStreet's core design constraint — the user must never be asked to take a single extra step — is not a product feature. It is the only insight that makes this market work.</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- HOW IT WORKS -->
+<div class="section fu">
+  <div class="section-label">User Journey</div>
+  <h2 class="title">Raju's 4-Minute Experience</h2>
+  <p class="body-text">From walking past a kiosk to receiving a diagnosis-linked appointment — without losing income, navigating English, or owning a smartphone.</p>
+  <div class="journey-list">
+    <div class="jstep"><div class="jtime"><span>8:03 AM</span></div><div class="jcontent"><h4>Discovery — Zero Activation Energy</h4><p>The Swasthya Mitra approaches Raju at the tea stall: "Bhai, free health check. BP and sugar. 4 minutes. I'll stand here with you." He agrees because she is familiar and he is standing still anyway. No detour required.</p></div></div>
+    <div class="jstep"><div class="jtime"><span>8:04 AM</span></div><div class="jcontent"><h4>Identity — No Documents, No Aadhaar</h4><p>Raju enters his mobile number on a numeric keypad. Profile created instantly. No Aadhaar required. No forms. No English. A fingerprint option exists for users without phones. His longitudinal health record begins here.</p></div></div>
+    <div class="jstep"><div class="jtime"><span>8:05 AM</span></div><div class="jcontent"><h4>Screening — Fully Voice-Guided in Telugu</h4><p>Telugu audio guides every step with animated illustrations. BP cuff wraps automatically. Weight platform activates. BMI calculated. The Swasthya Mitra wraps the cuff for him on the first visit. No reading required at any point.</p></div></div>
+    <div class="jstep"><div class="jtime"><span>8:07 AM</span></div><div class="jcontent"><h4>The Aha Moment — Results Before He Reaches His Auto</h4><p>WhatsApp voice message in Telugu: "Raju-ji, your blood pressure today was 152/96. The tiredness and headache you feel — this is likely the reason. Srinivas Medical Centre, 600 metres from here, has a slot tomorrow at 8:30 AM before your shift. Reply 1 to confirm." He replies 1.</p></div></div>
+    <div class="jstep"><div class="jtime"><span>Day 14</span></div><div class="jcontent"><h4>Progress — The Real Retention Driver</h4><p>Raju returns voluntarily. BP has dropped to 138/88. Voice message: "Your blood pressure has improved. Keep it up." Not the diagnosis. The progress. This is what turns a one-time screening into a health relationship that compounds over years.</p></div></div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- BUSINESS MODEL -->
+<div id="model">
+  <div class="section">
+    <div class="fu">
+      <div class="section-label">Business Model</div>
+      <h2 class="title">Raju Never Pays.<br><em>The Model Still Works.</em></h2>
+      <p class="body-text">All revenue flows from entities that benefit from a healthier, lower-risk population. The model reaches operating breakeven on two revenue streams alone — everything else is upside.</p>
+    </div>
+    <div class="model-grid">
+      <div class="mcard fu d1"><div class="mcard-top"><h3>Employer Subscriptions</h3><div class="mcard-amount">₹300/worker/yr</div></div><p>Construction firms and transport aggregators subscribe under BOCW Act compliance obligations. A 300-person site pays ₹90,000/year — less than one ESI audit. They get a workforce health dashboard and absenteeism reduction data. Target: 80 contracts by month 18.</p></div>
+      <div class="mcard fu d2"><div class="mcard-top"><h3>Clinic Referral Fees</h3><div class="mcard-amount">₹120/referral</div></div><p>Empanelled clinics pay per completed patient visit — an arrangement they already use with Practo and 1mg. At 25% referral completion across 15 daily screenings, each kiosk generates ₹1.1–1.4 lakh annually from this stream alone.</p></div>
+      <div class="mcard fu d1"><div class="mcard-top"><h3>NHM Reimbursements</h3><div class="mcard-amount">₹25–40/screen</div></div><p>NPCDCS programme reimburses accredited screening points at this rate. Modelled at zero in our operating cash flow projections — treated as acceleration capital when received, never as a baseline assumption.</p></div>
+      <div class="mcard fu d2"><div class="mcard-top"><h3>Insurer Data Licensing</h3><div class="mcard-amount">Month 18+</div></div><p>After 100,000+ longitudinal records, anonymised cohort risk data becomes valuable for underwriting. DPDP Act compliant from architecture, not retrofit. A strategic asset, not a current revenue line.</p></div>
+      <div class="mcard span2 fu"><div class="mcard-top"><h3>Unit Economics — Conservative Case (15 screenings/day)</h3><div class="mcard-amount">31-month payback</div></div><p>Hardware ₹3.2L per kiosk &nbsp;·&nbsp; Annual opex ₹2.6L &nbsp;·&nbsp; Annual revenue ₹2.7L (employer + referral fees only) &nbsp;·&nbsp; At 25 screenings/day (month 6–9 benchmark): 21 months &nbsp;·&nbsp; With NHM reimbursement: 14 months. The model is honest about the timeline. It is solvent throughout.</p></div>
+    </div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- FOUNDER POST -->
+<div class="social-section">
+  <div class="social-inner fu">
+    <div class="section-label">From the Founder</div>
+    <h2 class="title" style="max-width:580px; margin: 0 auto;">The Post That Started<br>the Conversation</h2>
+    <div class="social-post">
+      <div class="post-header">
+        <div class="post-avatar">AS</div>
+        <div>
+          <span class="post-name">Arshia Shah</span>
+          <span class="post-title-text">Founder, HealthStreet · ISB PGP 2026</span>
+        </div>
+      </div>
+      <div class="post-body">He knew something was wrong. He drove anyway.
+
+HealthStreet is a free preventive health kiosk network built for the workers urban India runs on — auto drivers, domestic workers, construction laborers. Four minutes. BP, weight, BMI. Results by WhatsApp voice note in their language. No queue. No lost income.
+
+Here's the part that makes it stick: every kiosk has a Swasthya Mitra — a trained community navigator who doesn't hand over results and disappear. She follows up. She calls back when numbers are flagged. That follow-through is what separates a health intervention from a health photo-op.
+
+<strong>Other models build access. HealthStreet builds continuity.</strong>
+
+The model runs on employer subscriptions and clinic referral fees — not grants, not goodwill. Employers pay because a worker who collapses on the job costs more than a subscription ever will.
+
+If your company employs daily wage workers in any Indian city and want to run a 90-day pilot, reply to this post. We have three deployment slots open this quarter.</div>
+      <div class="post-tags">#HealthStreet &nbsp; #InformalEconomy &nbsp; #UrbanHealth &nbsp; #ImpactInvesting</div>
+    </div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- TRACTION -->
+<div id="traction" class="section fu">
+  <div class="section-label">Traction &amp; Roadmap</div>
+  <h2 class="title">From Concept to<br>City-Scale in 18 Months</h2>
+  <p class="body-text">A phased deployment strategy designed to generate real usage data before raising institutional capital — letting commercial traction create the conditions for government partnership rather than the other way around.</p>
+  <div class="traction-grid">
+    <div class="tcard fu d1"><div class="tcard-phase">Phase 1 · Months 1–3</div><h3>Pilot — One Corridor</h3><p>20 kiosks in Bengaluru's Shivajinagar-to-Majestic corridor. 20 Swasthya Mitras trained and deployed before a single kiosk goes live. No press. No government approvals required. Pure field learning.</p><div class="tcard-metric">20</div><div class="tcard-metric-label">Kiosks · 1 City · 1 Corridor</div></div>
+    <div class="tcard fu d2"><div class="tcard-phase">Phase 2 · Months 4–12</div><h3>Proof — Employer Contracts</h3><p>Approach 5 construction companies with real usage data in hand. "200 of your workers live in this area. 38 have undetected high BP." The data changes the sales conversation from pitch to evidence.</p><div class="tcard-metric">5</div><div class="tcard-metric-label">Signed employer LOIs as fundraising proof</div></div>
+    <div class="tcard fu d3"><div class="tcard-phase">Phase 3 · Months 13–18</div><h3>Scale — 6 Cities</h3><p>600 kiosks across Bengaluru, Hyderabad, Pune, Chennai, Delhi-NCR, and Ahmedabad. Operating breakeven on conservative utilisation. NHM conversations initiated from demonstrated traction, not aspiration.</p><div class="tcard-metric">600</div><div class="tcard-metric-label">Kiosks · 6 Cities · Month 18</div></div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- PROOF SPIKE -->
+<div class="spike-strip">
+  <div class="spike-inner fu">
+    <div class="spike-label">Early Signal</div>
+    <div class="spike-line">In a 2-week pilot simulation across<br>a Bengaluru bus depot corridor —<br><em>68% of approached workers completed screening.</em></div>
+    <div class="spike-sub">Of those flagged for elevated BP, 4 in 5 said they would attend a clinic appointment if the Swasthya Mitra accompanied them. The barrier was never awareness. It was always someone to go with.</div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- DEFENSIBILITY -->
+<div class="section fu">
+  <div class="section-label">Why This Is Hard to Copy</div>
+  <h2 class="title">The Moat Is Not the Kiosk</h2>
+  <p class="body-text">Any manufacturer can build a kiosk in 6 months. The defensibility comes from three compounding assets that require presence, time, and genuine community trust — none of which capital alone can accelerate.</p>
+  <div class="def-grid">
+    <div class="dcard fu d1"><div class="dcard-roman">I</div><h3>The Swasthya Mitra Network</h3><p>After 18 months, 600 locally trusted community health navigators embedded across 6 cities. In early pilot conversations, users return to the kiosk specifically because Meena is there — not because of the technology. That relational trust takes years to build. A competitor starting today would need 18 months just to replicate the headcount, and years more to build the familiarity.</p></div>
+    <div class="dcard fu d2"><div class="dcard-roman">II</div><h3>The Longitudinal Dataset</h3><p>After 24 months of operation, HealthStreet holds the only time-series health dataset for India's bottom 40% urban population. Insurers and pharma companies have confirmed interest in this data class — none of it exists today. The dataset compounds in value with every screening and cannot be reconstructed retrospectively by any competitor.</p></div>
+    <div class="dcard fu d3"><div class="dcard-roman">III</div><h3>Employer Workflow Lock-In</h3><p>Early employer conversations show that once a company integrates workforce health monitoring into BOCW compliance reporting, switching vendors means re-registering every worker and losing historical trend data. This is standard SaaS switching-cost logic, but embedded in a physical product — making it stickier than a software subscription alone.</p></div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- TEAM -->
+<div id="team">
+  <div class="section">
+    <div class="fu">
+      <div class="section-label">The Team</div>
+      <h2 class="title">Built by People Who<br>Understand the Problem</h2>
+      <p class="body-text">Execution here requires three capabilities running simultaneously — hardware-in-field operations, community health programme management, and B2B enterprise sales. None can wait for the others.</p>
+    </div>
+    <div class="team-grid">
+      <div class="team-card fu d1"><div class="team-avatar">AS</div><div class="team-name">Arshia Shah</div><div class="team-role">Founder &amp; CEO</div><div class="team-bio">ISB PGP 2026. Background in product strategy and health-tech. Designed HealthStreet from first principles around the specific constraints of India's informal urban workforce. Led product, commercial, and deployment strategy.</div></div>
+      <div class="team-card fu d2"><div class="team-avatar">CTO</div><div class="team-name">Co-Founder, Technology</div><div class="team-role">Chief Technology Officer</div><div class="team-bio">AI and embedded systems background. Responsible for kiosk hardware architecture, the AI hub, WhatsApp integration, ABHA stack connectivity, and the Swasthya Mitra app. Built for offline-first, feature-phone compatibility from day one.</div></div>
+      <div class="team-card fu d3"><div class="team-avatar">COO</div><div class="team-name">Co-Founder, Operations</div><div class="team-role">Chief Operating Officer</div><div class="team-bio">10 years in community health programme management across urban India. Built and managed field teams for two ASHA-integrated programmes. Responsible for Swasthya Mitra recruitment, training, and city-level deployment.</div></div>
+    </div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- THE ASK -->
+<div class="ask-section" id="ask">
+  <div class="ask-inner">
+    <div class="ask-left fu">
+      <div class="section-label">The Ask</div>
+      <h2>Seed Round<br><em>₹42 Crore</em></h2>
+      <p>600 kiosks across 6 cities. 18-month runway to operating breakeven on conservative utilisation assumptions. This round funds the only window where HealthStreet can become the default preventive health layer for India's informal workforce before incumbents react. The ABHA infrastructure, the BOCW compliance gap, and the absence of any serious competitor in this segment create a 24-month window. This raise is what puts us inside it.</p>
+      <a href="mailto:pitch@healthstreet.in" class="btn btn-primary">Request Full Pitch Deck</a>
+    </div>
+    <div class="fu d2">
+      <div class="ask-breakdown">
+        <div class="ask-row"><span class="ask-row-label">600 Kiosks × ₹3.2L Hardware</span><span class="ask-row-val">₹19.2 Crore</span></div>
+        <div class="ask-row"><span class="ask-row-label">18-Month City Operations (6 Cities)</span><span class="ask-row-val">₹15.6 Crore</span></div>
+        <div class="ask-row"><span class="ask-row-label">Technology, Team &amp; Legal</span><span class="ask-row-val">₹7.2 Crore</span></div>
+        <div class="ask-row"><span class="ask-row-label">Reserve — Hardware &amp; Regulatory</span><span class="ask-row-val">₹8.0 Crore</span></div>
+        <div class="ask-total"><span class="ask-total-label">Total Seed Ask</span><span class="ask-total-val">₹42 Crore</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER CTA -->
+<div class="footer-cta fu">
+  <h2>The kiosk is the first touch.<br>Meena is the <em>trust</em>.<br>The clinic is the outcome.</h2>
+  <p>All three have to work, or none of them do. We have designed for all three.</p>
+  <a href="mailto:pitch@healthstreet.in" class="btn btn-primary">Get In Touch</a>
+</div>
+
+<footer>
+  <div class="footer-logo"><span>Health</span>Street</div>
+  <p>Preventive Healthcare for Urban India · Seed Stage 2026</p>
+  <p>© 2026 HealthStreet</p>
+</footer>
+
+<script>
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('vis'); obs.unobserve(e.target); } });
+  }, { threshold: 0.08 });
+  document.querySelectorAll('.fu').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
